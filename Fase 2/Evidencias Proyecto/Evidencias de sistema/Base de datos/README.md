@@ -6,7 +6,7 @@ LBWUS utiliza PostgreSQL para registrar quién ofrece una tutoría, cuándo se i
 
 | Archivo | Qué muestra |
 |---|---|
-| [Modelo_Entidad_Relacion_LBWUS.pdf](Modelo_Entidad_Relacion_LBWUS.pdf) | Diagrama entidad-relación en tres vistas. Permite seguir las relaciones de tutorías, identidad y videoteca. |
+| [Modelo_Entidad_Relacion_LBWUS.pdf](Modelo_Entidad_Relacion_LBWUS.pdf) | Vista general de los perfiles de usuario y sus relaciones con las clases, sesiones, paquetes, inscripciones y soporte. |
 | [Modelo_de_Datos_Informe_LBWUS.docx](Modelo_de_Datos_Informe_LBWUS.docx) | Diccionario de tablas y columnas (§ 2.6), relaciones entre entidades (§ 2.7) y almacenamiento de videos (§ 2.9). |
 | [Verificacion_PostgreSQL.sql](Verificacion_PostgreSQL.sql) | Cuatro consultas de lectura para comprobar las columnas, las restricciones, los índices y el historial de migraciones en una base de LBWUS. |
 
