@@ -39,29 +39,52 @@ LBWUS conecta a estudiantes y apoderados con profesores. En una misma plataforma
 
 ```text
 Grupo-5-Capstone-/
-  README.md                         Índice general y pauta de evaluación
-  Fase 1/
-    Evidencias Individuales/        1.1 Competencias, 1.2 Diario y 1.3 Autoevaluación
-    Evidencias Grupales/            1.4 Formativa y 1.5 Definición APT, Gantt, plan y presentación
-  Fase 2/
-    Evidencias Individuales/        2.1 Diario de reflexión de cada integrante
-    Evidencias Grupales/            2.4 Desarrollo, 2.6 Informe final, avance, monitoreo y presentación
-    Evidencias Proyecto/
-      Presentacion_Fase2_LBWUS.pptx
-      Evidencias de documentación/  Visión, backlogs, actas, pruebas, UML, manual, mercado y flujo de caja
-      Evidencias de sistema/
-        Aplicación/
-          capturas/                 Evidencias de Jira, GitHub y QA
-          pruebas/                  Registro de pytest y mediciones de usabilidad
-        Base de datos/              Diagrama entidad-relación, informe del modelo y verificación SQL
-        Docker/                     Dockerfile, Compose, variables de entorno y guía
-        Pruebas/
-          codigo/                   Selección de pruebas automatizadas de LBWUS
-          pipeline/                 Configuración de GitHub Actions
-  Fase 3/
-    Evidencias Individuales/        3.1 Diario de reflexión de cada integrante
-    Evidencias Grupales/            Presentación final, video comercial y video de presentación
+├── README.md
+├── Fase 1/
+│   ├── Evidencias Individuales/
+│   └── Evidencias Grupales/
+├── Fase 2/
+│   ├── Evidencias Individuales/
+│   ├── Evidencias Grupales/
+│   └── Evidencias Proyecto/
+│       ├── Arquitectura_LBWUS.docx
+│       ├── Presentacion_Fase2_LBWUS.pptx
+│       ├── Evidencias de documentación/
+│       └── Evidencias de sistema/
+│           ├── Aplicación/
+│           │   ├── capturas/
+│           │   └── pruebas/
+│           ├── Base de datos/
+│           ├── Docker/
+│           └── Pruebas/
+│               ├── codigo/
+│               └── pipeline/
+└── Fase 3/
+    ├── Evidencias Individuales/
+    └── Evidencias Grupales/
 ```
+
+<details>
+<summary>Ver qué contiene cada carpeta</summary>
+
+| Ubicación | Contenido |
+|---|---|
+| README.md | Índice general y pauta de evaluación |
+| Fase 1 / Evidencias Individuales | 1.1 Competencias, 1.2 Diario y 1.3 Autoevaluación |
+| Fase 1 / Evidencias Grupales | 1.4 Formativa y 1.5 Definición APT, Gantt, plan y presentación |
+| Fase 2 / Evidencias Individuales | 2.1 Diario de reflexión de cada integrante |
+| Fase 2 / Evidencias Grupales | 2.4 Desarrollo, 2.6 Informe final, avance, monitoreo y presentación |
+| Fase 2 / Evidencias Proyecto / Evidencias de documentación | Visión, backlogs, actas, pruebas, UML, manual, mercado y flujo de caja |
+| Fase 2 / Evidencias Proyecto / Evidencias de sistema / Aplicación / capturas | Evidencias de Jira, GitHub y QA |
+| Fase 2 / Evidencias Proyecto / Evidencias de sistema / Aplicación / pruebas | Registro de pytest y mediciones de usabilidad |
+| Fase 2 / Evidencias Proyecto / Evidencias de sistema / Base de datos | Diagrama entidad-relación, informe del modelo y verificación SQL |
+| Fase 2 / Evidencias Proyecto / Evidencias de sistema / Docker | Dockerfile, Compose, variables de entorno y guía |
+| Fase 2 / Evidencias Proyecto / Evidencias de sistema / Pruebas / codigo | Selección de pruebas automatizadas de LBWUS |
+| Fase 2 / Evidencias Proyecto / Evidencias de sistema / Pruebas / pipeline | Configuración de GitHub Actions |
+| Fase 3 / Evidencias Individuales | 3.1 Diario de reflexión de cada integrante |
+| Fase 3 / Evidencias Grupales | Presentación final, video comercial y video de presentación |
+
+</details>
 
 ### 📚 Documentación formal de LBWUS
 
