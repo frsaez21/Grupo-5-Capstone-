@@ -16,3 +16,18 @@ Los archivos reproducen una selección del [repositorio de desarrollo](https://g
 | Videoteca | [test_entregas_videos.py](codigo/test_entregas_videos.py) | Comprueba los plazos de entrega por paquete, el límite de videos comprados y la prevención de entregas duplicadas. |
 
 Las pruebas de pagos usan respuestas simuladas. Los [resultados y capturas de QA](../Aplicaci%C3%B3n/pruebas/) complementan el código con evidencias de ejecución del proyecto.
+
+## Casos adicionales de LBWUS
+
+| Archivo | Cobertura |
+|---|---|
+| [test_apoderados_reservas.py](codigo/test_apoderados_reservas.py) | Reservas y avisos a apoderados |
+| [test_concurrencia_inscripcion.py](codigo/test_concurrencia_inscripcion.py) | Cupos, duplicados e inscripciones concurrentes |
+| [test_configuracion_produccion.py](codigo/test_configuracion_produccion.py) | Configuración requerida al desplegar |
+| [test_flujos_funcionales.py](codigo/test_flujos_funcionales.py) | Respuestas de Webpay y activación de paquetes |
+| [test_integracion_flujos.py](codigo/test_integracion_flujos.py) | Integración de autenticación y transmisión en vivo |
+| [test_paquetes_videos.py](codigo/test_paquetes_videos.py) | Cantidad y calendario de videos por paquete |
+| [test_qa_acceso.py](codigo/test_qa_acceso.py) | Acceso a páginas por rol |
+| [test_reembolsos_transbank.py](codigo/test_reembolsos_transbank.py) | Reembolsos y respuestas simuladas de Transbank |
+| [test_seguridad_blindaje.py](codigo/test_seguridad_blindaje.py) | Controles de acceso y límites de intentos |
+| [test_soporte.py](codigo/test_soporte.py) | Asignación de tickets a agentes |
