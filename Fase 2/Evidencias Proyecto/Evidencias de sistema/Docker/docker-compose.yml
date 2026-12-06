@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: lbwus
+      POSTGRES_USER: lbwus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en .env}
+    volumes:
+      - base:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lbwus", "-d", "lbwus"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  web:
+    build:
+      context: ./codigo
+      dockerfile: ../Dockerfile
+    environment:
+      DATABASE_URL: postgresql://lbwus:${POSTGRES_PASSWORD}@db:5432/lbwus
+      SECRET_KEY: ${SECRET_KEY:?Definir SECRET_KEY en .env}
+      DEBUG: "True"
+      SITIO_URL: http://localhost:8000
+      TRANSBANK_ENVIRONMENT: TEST
+      TRANSBANK_PRODUCCION_HABILITADA: "False"
+      MEDIA_ROOT: /app/media
+    command:
+      - sh
+      - -ec
+      - |
+        python manage.py migrate --noinput
+        python manage.py collectstatic --noinput
+        python manage.py check
+        exec gunicorn lbwus.wsgi:application --bind 0.0.0.0:8000 --worker-class gthread --threads 4 --timeout 120
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - medios:/app/media
+volumes:
+  base:
+  medios:

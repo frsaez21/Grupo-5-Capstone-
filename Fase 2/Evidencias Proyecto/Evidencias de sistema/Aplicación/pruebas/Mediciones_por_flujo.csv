@@ -1,0 +1,49 @@
+ID,Flujo,Rol,Vista,Desplazamiento horizontal · antes,Desplazamiento horizontal · después,Campos sin etiqueta · antes,Campos sin etiqueta · después,Objetivos pequeños · antes,Objetivos pequeños · después,Errores de consola · antes,Errores de consola · después,Recursos fallidos · antes,Recursos fallidos · después
+01,Navegación general: Inicio,visitante,escritorio,0,0,0,0,0,0,0,2,0,0
+01,Navegación general: Inicio,visitante,movil,0,0,0,0,0,0,0,0,0,0
+02,Navegación general: Nosotros,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+02,Navegación general: Nosotros,visitante,movil,0,0,0,0,0,0,0,0,0,0
+03,Navegación general: Servicios,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+03,Navegación general: Servicios,visitante,movil,0,0,0,0,0,0,0,0,0,0
+04,Navegación general: Planes,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+04,Navegación general: Planes,visitante,movil,0,0,0,0,0,0,0,0,0,0
+05,Navegación general: Contacto,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+05,Navegación general: Contacto,visitante,movil,0,0,0,0,0,0,0,0,0,0
+06,Búsqueda pública: Simulador,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+06,Búsqueda pública: Simulador,visitante,movil,0,0,0,0,0,0,0,0,0,0
+07,Registro: elegir tipo de usuario,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+07,Registro: elegir tipo de usuario,visitante,movil,0,0,0,0,0,0,0,0,0,0
+08,Registro: alumno,visitante,escritorio,0,0,0,0,2,2,0,0,0,0
+08,Registro: alumno,visitante,movil,0,0,0,0,1,1,0,0,0,0
+09,Formularios: registro alumno enviado vacío,visitante,escritorio,0,0,0,0,2,2,0,0,0,0
+09,Formularios: registro alumno enviado vacío,visitante,movil,0,0,0,0,1,1,0,0,0,0
+10,Registro: profesor,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+10,Registro: profesor,visitante,movil,0,0,0,0,0,0,0,0,0,0
+11,Inicio de sesión,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+11,Inicio de sesión,visitante,movil,0,0,0,0,0,0,0,0,0,0
+12,Mensajes: login con clave incorrecta,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+12,Mensajes: login con clave incorrecta,visitante,movil,0,0,0,0,0,0,0,0,0,0
+13,Mensajes: login enviado vacío,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+13,Mensajes: login enviado vacío,visitante,movil,0,0,0,0,0,0,0,0,0,0
+14,Recuperar contraseña,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+14,Recuperar contraseña,visitante,movil,0,0,0,0,0,0,0,0,0,0
+15,Pago: carrito vacío,visitante,escritorio,0,0,0,0,0,0,0,0,0,0
+15,Pago: carrito vacío,visitante,movil,0,0,0,0,0,0,0,0,0,0
+16,Mi espacio (alumno),alumno,escritorio,0,0,1,0,0,0,0,0,0,0
+16,Mi espacio (alumno),alumno,movil,0,0,1,0,0,0,0,0,0,0
+17,Búsqueda de profesionales (alumno),alumno,escritorio,0,0,1,0,0,0,0,0,0,0
+17,Búsqueda de profesionales (alumno),alumno,movil,0,0,1,0,0,0,0,0,0,0
+18,Búsqueda sin resultados (alumno),alumno,escritorio,0,0,1,0,0,0,0,0,0,0
+18,Búsqueda sin resultados (alumno),alumno,movil,0,0,1,0,0,0,0,0,0,0
+19,Menú global con sesión de alumno,alumno,escritorio,0,0,0,0,0,0,0,0,0,0
+19,Menú global con sesión de alumno,alumno,movil,0,0,0,0,0,0,0,0,0,0
+20,Acceso a portal ajeno (alumno -> admin),alumno,escritorio,0,0,1,0,0,0,0,0,0,0
+20,Acceso a portal ajeno (alumno -> admin),alumno,movil,0,0,1,0,0,0,0,0,0,0
+21,Cambiar contraseña,alumno,escritorio,0,0,0,0,0,0,0,0,0,0
+21,Cambiar contraseña,alumno,movil,0,0,0,0,0,0,0,0,0,0
+22,Panel profesor,profesor,escritorio,0,0,0,0,0,0,0,0,0,0
+22,Panel profesor,profesor,movil,0,0,0,0,0,0,0,0,0,0
+23,Panel administrador,admin,escritorio,0,0,0,0,0,0,0,0,0,0
+23,Panel administrador,admin,movil,0,0,0,0,0,0,0,0,0,0
+24,Administrador: listado de alumnos,admin,escritorio,0,0,0,0,0,0,0,0,0,0
+24,Administrador: listado de alumnos,admin,movil,0,0,0,0,0,0,0,0,0,0

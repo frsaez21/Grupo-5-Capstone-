@@ -1,0 +1,155 @@
+# LBWUS 🎓
+
+Plataforma de tutorías en línea que reúne la búsqueda de profesores, la reserva de horarios, el pago de paquetes y la clase virtual en un mismo lugar.
+
+Desarrollada por el **Grupo 5** como proyecto **Capstone** de Ingeniería en Informática, Duoc UC — sede Plaza Norte.
+
+> **Estado:** cinco sprints documentados en la Fase 2 · Webpay integrado en ambiente de prueba.
+
+---
+
+## 📋 Descripción del sistema
+
+LBWUS acompaña al estudiante desde la elección del profesor hasta el seguimiento de la clase.
+
+- **Búsqueda de profesores:** consulta de especialidades, perfiles, reseñas y horarios disponibles.
+- **Reservas y pagos:** elección de paquetes de 1, 4 u 8 clases, reserva de sesiones y pago con Webpay en ambiente de prueba.
+- **Aula virtual:** videollamadas con Jitsi y entrega de videos de apoyo.
+- **Acompañamiento:** los apoderados pueden participar en la gestión de tutorías de los alumnos vinculados a su cuenta.
+- **Soporte:** mensajería, notificaciones y gestión de tickets por el equipo de atención.
+
+Dirigida a estudiantes y apoderados que buscan apoyo académico y a profesores que necesitan administrar sus clases.
+
+---
+
+## 👥 Integrantes y roles
+
+| Integrante | Rol | Responsabilidad |
+|---|---|---|
+| Francheska Cisterna Porras | Scrum Master | Facilita los eventos de Scrum, da seguimiento a los impedimentos y coordina el registro de evidencias. |
+| Benjamín Nicovani Moya | Product Owner | Prioriza el Product Backlog y aclara los requisitos y criterios de aceptación. |
+| Franco Sáez Martínez | Developer | Implementa funcionalidades, integra servicios y comprueba el comportamiento de la aplicación. |
+
+---
+
+## 🔄 Metodología de trabajo
+
+El equipo utilizó **Scrum** y gestionó en **Jira** el trabajo de cinco sprints.
+
+- **Artefactos:** el Product Backlog reúne las prioridades del producto y el Sprint Backlog recoge el trabajo seleccionado. La Definition of Done establece cuándo se considera terminado.
+- **Eventos:** Sprint Planning para acordar el objetivo, Daily Scrum para coordinar el trabajo, Sprint Review para revisar lo entregado y retrospectiva para acordar mejoras.
+- **Trazabilidad:** cada sprint cuenta con actas e informe de pruebas, enlazados al final de esta página.
+
+---
+
+## 🧱 Stack tecnológico
+
+| Capa | Tecnología |
+|---|---|
+| **Frontend** | HTML, CSS, JavaScript y plantillas de Django |
+| **Backend** | Python y Django |
+| **Base de datos** | PostgreSQL |
+| **Almacenamiento** | Cloudflare R2 para archivos MP4 |
+| **Infraestructura local** | Docker Compose con Django y PostgreSQL 16 |
+| **Integraciones** | Transbank Webpay para pagos de prueba y Jitsi para videollamadas |
+| **Gestión y QA** | Jira, GitHub, GitHub Actions, pruebas de Django y pytest |
+
+---
+
+## 🏗️ Arquitectura de la solución
+
+LBWUS utiliza una arquitectura **cliente-servidor**. Cuando un alumno reserva una sesión, Django comprueba su acceso y el cupo disponible y registra la inscripción en PostgreSQL. Para los videos, PostgreSQL conserva la ficha y Cloudflare R2 almacena el archivo MP4.
+
+```mermaid
+flowchart TD
+    A["Navegador"] --> B["Aplicación Django"]
+    B --> C["PostgreSQL · reservas y paquetes"]
+    B --> D["Cloudflare R2 · videos"]
+    B --> E["Webpay · pagos de prueba"]
+```
+
+[Documentación técnica](Documentacion_Tecnica_LBWUS.docx) · [Modelo entidad-relación](../Evidencias%20de%20sistema/Base%20de%20datos/Modelo_Entidad_Relacion_LBWUS.pdf)
+
+---
+
+## 📁 Estructura del repositorio
+
+```text
+Grupo-5-Capstone-/
+  Fase 1/                         Definición del proyecto y carta Gantt
+  Fase 2/
+    Evidencias Grupales/          Informe y presentación de la fase
+    Evidencias Proyecto/
+      Evidencias de documentación/   Documentos e índice de esta página
+      Evidencias de sistema/
+        Aplicación/               Capturas y resultados de ejecución
+        Base de datos/            Modelo, diccionario y consultas SQL
+        Docker/                   Configuración de la demostración local
+        Pruebas/                  Código de pruebas y pipeline
+  Fase 3/                         Presentación final y evidencias de cierre
+```
+
+[Código de la aplicación](https://github.com/Haekz/Capstone) · [Evidencias de sistema](../Evidencias%20de%20sistema/) · [Entregables grupales de Fase 2](../../Evidencias%20Grupales/)
+
+---
+
+## 🚀 Despliegue local (Docker)
+
+> La demostración local combina la configuración Docker de este repositorio con el código de la aplicación. Requiere Git, Docker y Docker Compose.
+
+Desde la carpeta [Docker](../Evidencias%20de%20sistema/Docker/), prepara el código y las variables locales:
+
+```bash
+git clone https://github.com/Haekz/Capstone.git codigo
+cp .env.example .env
+```
+
+Completa `POSTGRES_PASSWORD` y `SECRET_KEY` en `.env`. Luego inicia los servicios y ejecuta las pruebas:
+
+```bash
+docker compose up --build -d
+docker compose ps
+docker compose exec web python manage.py test --noinput
+```
+
+La demostración se abre en `http://localhost:8000`. [Guía de Docker](../Evidencias%20de%20sistema/Docker/README.md)
+
+---
+
+## 🌿 Estrategia de ramas y commits
+
+- **Rama principal:** `main` reúne las revisiones integradas del proyecto.
+- **Ramas de trabajo:** el historial del backend permite seguir cambios concretos. Por ejemplo, la rama `fix/habilitar-video` se integró mediante el pull request 132. [Ver pull request](https://github.com/Haekz/Capstone/pull/132)
+- **Commits y pruebas:** el registro de pytest del 5 de diciembre identifica el commit `e08a8e5`, el comando ejecutado y los resultados de esa revisión. [Ver registro](../Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/pytest_backend_2026-12-05.txt)
+- **Validación:** el pipeline de GitHub Actions configura PostgreSQL, comprueba las migraciones y ejecuta las pruebas de Django. [Ver pipeline](../Evidencias%20de%20sistema/Pruebas/pipeline/tests.yml)
+
+---
+
+## 📚 Documentación del proyecto
+
+| Tema | Qué permite revisar | Documentos |
+|---|---|---|
+| Producto | Qué problema resuelve LBWUS y para quién. | [Visión del producto](Product_Vision_LBWUS.docx) |
+| Negocio | Mercado de tutorías y proyección de ingresos y egresos. | [Análisis de mercado](Analisis_de_Mercado_LBWUS.docx) · [Flujo de caja](Flujo_de_Caja_LBWUS.xlsx) |
+| Gestión | Cómo se organiza el equipo y quién responde por cada actividad. | [Metodología](Metodologia_LBWUS.docx) · [Matriz RACI](Matriz_RACI_LBWUS.xlsx) |
+| Planificación Scrum | Prioridades del producto, trabajo seleccionado para cada sprint y criterios para darlo por terminado. | [Product Backlog](Product_Backlog_LBWUS.xlsx) · [Sprint Backlog](Sprint_Backlog_LBWUS.xlsx) · [Definition of Done](Definition_of_Done_LBWUS.docx) |
+| Arquitectura y operación | Diseño del sistema e instrucciones de operación. | [Documentación técnica](Documentacion_Tecnica_LBWUS.docx) · [Manual técnico](Manual_Tecnico_LBWUS.docx) |
+| Modelado | Proceso de reserva y cinco vistas UML del sistema. | [Reserva de clase (BPMN)](BPMN_LBWUS_Reserva_clase.pdf) · [Clases](diagrama%20de%20clases.pdf) · [Componentes](diagrama%20de%20componentes%20lbwus.pdf) · [Comunicación](diagrama%20de%20comunicacion.pdf) · [Despliegue](diagrama%20de%20despliegue.pdf) · [Secuencia](diagrama%20de%20secuencia%20lbwus.pdf) |
+| Calidad y pruebas | Atributos de calidad, criterios de evaluación y casos de prueba. | [Requisitos no funcionales](Requisitos_no_funcionales_LBWUS.xlsx) · [Plan de calidad](Plan_de_Calidad_LBWUS.docx) · [Plan de pruebas](Pruebas_LBWUS.docx) |
+| Cierre | Aprendizajes y acuerdos del equipo al finalizar el proyecto. | [Retrospectiva del proyecto](Retrospectiva_Proyecto_LBWUS.docx) |
+
+### Evidencias por sprint
+
+| Sprint | Planificación | Seguimiento diario | Revisión de lo entregado | Retrospectiva | Pruebas |
+|---|---|---|---|---|---|
+| 1 | [Planning](Sprint_Planning_Sprint_1_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_1_LBWUS.docx) | [Review](Sprint_Review_Sprint_1_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_1_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_1_LBWUS.docx) |
+| 2 | [Planning](Sprint_Planning_Sprint_2_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_2_LBWUS.docx) | [Review](Sprint_Review_Sprint_2_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_2_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_2_LBWUS.docx) |
+| 3 | [Planning](Sprint_Planning_Sprint_3_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_3_LBWUS.docx) | [Review](Sprint_Review_Sprint_3_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_3_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_3_LBWUS.docx) |
+| 4 | [Planning](Sprint_Planning_Sprint_4_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_4_LBWUS.docx) | [Review](Sprint_Review_Sprint_4_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_4_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_4_LBWUS.docx) |
+| 5 | [Planning](Sprint_Planning_Sprint_5_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_5_LBWUS.docx) | [Review](Sprint_Review_Sprint_5_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_5_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_5_LBWUS.docx) |
+
+---
+
+## 📄 Licencia
+
+Proyecto académico desarrollado por el Grupo 5 con fines educativos en el marco de Capstone de Ingeniería en Informática, Duoc UC, sede Plaza Norte (2026).

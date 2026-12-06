@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+Usuarios_test.txt
+media
+staticfiles
+.venv
+**/__pycache__

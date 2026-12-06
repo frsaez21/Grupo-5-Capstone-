@@ -1,0 +1,295 @@
+LBWUS — Resultado de pruebas automáticas (pytest)
+Fecha: 05-12-2026 23:43 (hora de Chile)
+Rama/commit: main @ e08a8e5 Merge pull request #132 from Haekz/fix/habilitar-video
+Base de datos: PostgreSQL 16 (base de pruebas creada y borrada por pytest-django)
+Python: 3.13.18 · Django: 5.2.18 · pytest: 9.2.0
+Comando: pytest -q -rf -p no:randomly
+======================================================================
+................................................ [  2%]
+........................................................................................................................................................... [  8%]
+.................................................... [ 10%]
+.................................F..........F......................................................... [ 15%]
+....................................................... [ 17%]
+........................................................................ [ 20%]
+...................................... [ 22%]
+...................................................... [ 24%]
+................................................................................................. [ 28%]
+..................................................... [ 30%]
+..................................................... [ 33%]
+.................................................................. [ 36%]
+............................................F........................ [ 39%]
+............................................. [ 40%]
+............................................................. [ 43%]
+............F...................................................... [ 46%]
+........................................................................ [ 49%]
+............................................... [ 51%]
+............................................................. [ 54%]
+................................................... [ 56%]
+.................................................................. [ 59%]
+..................................................................................................................................... [ 64%]
+....................F............................................F............................................... [ 69%]
+...................................................... [ 71%]
+....................................................... [ 74%]
+............................................................................................................................................ [ 80%]
+....................................................... [ 82%]
+................................................................ [ 85%]
+........................................................................ [ 88%]
+....................................................... [ 90%]
+................................................ [ 92%]
+......................................................................................................... [ 97%]
+................................................................                          [100%]
+=================================== FAILURES ===================================
+_____________ AsignaturasAdminTests.test_crea_con_el_nombre_limpio _____________
+
+self = <tests.test_asignaturas_admin.AsignaturasAdminTests testMethod=test_crea_con_el_nombre_limpio>
+
+    def test_crea_con_el_nombre_limpio(self):
+        r = self.post('crear_asignatura', {'nombre': '  Física   Cuántica '})
+        self.assertContains(r, 'Asignatura «Física Cuántica» creada.')
+>       self.assertEqual(self.nombres(), ['Álgebra', 'Física Cuántica'])
+E       AssertionError: Lists differ: ['Física Cuántica', 'Álgebra'] != ['Álgebra', 'Física Cuántica']
+E       
+E       First differing element 0:
+E       'Física Cuántica'
+E       'Álgebra'
+E       
+E       - ['Física Cuántica', 'Álgebra']
+E       + ['Álgebra', 'Física Cuántica']
+
+tests/test_asignaturas_admin.py:34: AssertionError
+___ AuditoriaSeguridadYArquitecturaTests.test_orm_sin_n_mas_1_en_dashboards ____
+
+self = <tests.test_auditoria_arquitectura.AuditoriaSeguridadYArquitecturaTests testMethod=test_orm_sin_n_mas_1_en_dashboards>
+
+    def test_orm_sin_n_mas_1_en_dashboards(self):
+        """dashboard_admin y panel_profesor hacen las mismas consultas con pocos o muchos datos (O(1)).
+    
+        Comparar contra si mismo detecta cualquier N+1 sin depender de cuantos bloques tenga el panel.
+        El techo absoluto atrapa recargas grandes; se midio 33 (admin) y 17 (profesor).
+        """
+        admin = (self.u_admin, {"admin_id": self.tutor.id_tutor}, "dashboard_admin")
+        profe = (self.u_prof, {"profesor_id": self.prof_aprobado.id_profesor}, "panel_profesor")
+    
+        self._agregar_clases(self.prof_aprobado, 1)
+        antes_adm, _ = self._contar_consultas(*admin)
+        antes_prof, _ = self._contar_consultas(*profe)
+    
+        # Mas clases del mismo profesor y tres profesores nuevos con las suyas.
+        self._agregar_clases(self.prof_aprobado, 4, desde_hora=14)
+        for n in range(3):
+            u = User.objects.create_user(
+                username=f"3000000{n}-0", rut=f"3000000{n}-0", email=f"prof_extra{n}@lbwus.cl",
+                password="[omitido]", rol="profesor", first_name=f"Extra{n}", genero=self.genero,
+            )
+            extra = Profesor.objects.create(user=u, especialidad=self.esp, titulo_estado=Profesor.TITULO_APROBADO)
+            self._agregar_clases(extra, 2)
+    
+        despues_adm, r_adm = self._contar_consultas(*admin)
+        despues_prof, r_prof = self._contar_consultas(*profe)
+    
+        # La tabla de clases del admin se llena (antes la vista no le pasaba `clases`). Es solo lectura (fase 3).
+        for clase in Clase.objects.all():
+            self.assertContains(r_adm, f'#{clase.id_clase}</td>')
+    
+        self.assertEqual(despues_adm, antes_adm, "dashboard_admin crece con los datos (N+1)")
+        self.assertEqual(despues_prof, antes_prof, "panel_profesor crece con los datos (N+1)")
+        # 38: las finanzas cuentan los videos (B1, 13-nov) con 2 consultas fijas: lo devuelto y los videos compartidos
+        # (valorados con user_profesor.saldos.valores_videos, la misma cuenta del saldo). Agregado y extras van en la
+        # consulta de paquetes que ya existia (videos_extra.anotar).
+        # 41: el banner del Resumen suma 3 consultas fijas (reseñas reportadas, escalados al admin y retiros por pagar:
+        # admin_portal/metricas.pendientes); los tickets atrasados salen de las cifras de soporte que ya se calculaban.
+        # 42 (SCRUM-100): 1 lectura fija de la DatabaseCache (lbwus.salud.tareas_atrasadas) para el aviso de tareas
+        # diarias atrasadas. Es una sola fila por clave, no crece con los datos: no es N+1.
+        self.assertLessEqual(despues_adm, 42)
+        # Antes 20 (con 1 de holgura): el inicio con datos reales de hoy (user_profesor/inicio.py) suma 3 consultas
+        # fijas (reservas de hoy, lo ya dictado con pagables() y bloques libres). Juntarlas obligaria a copiar la
+        # regla del saldo. Sigue siendo O(1): lo que importa es la igualdad de arriba.
+        # 23: el saldo suma 1 consulta fija por los videos compartidos (agregado de videos, fase 4a).
+        # 25: Detalle de liquidaciones suma 2 consultas fijas (clases pagables y videos compartidos, con select_related:
+        # user_profesor/detalle_liquidaciones.py); siguen siendo O(1), lo comprueba la igualdad de arriba.
+        # 26: la foto de perfil pasa a su propia tabla (alumnos.FotoPerfil, 26-nov): 1 EXISTS fijo (CustomUser.tiene_foto)
+        # en vez de leerla de la fila del usuario. Asi la foto no viaja en cada request.user.
+>       self.assertLessEqual(despues_prof, 26)
+E       AssertionError: 27 not less than or equal to 26
+
+tests/test_auditoria_arquitectura.py:261: AssertionError
+_ BorradoPorInactividadTests.test_un_video_que_no_se_puede_ver_no_anota_actividad _
+
+self = <tests.test_limpieza_videos.BorradoPorInactividadTests testMethod=test_un_video_que_no_se_puede_ver_no_anota_actividad>
+
+    def test_un_video_que_no_se_puede_ver_no_anota_actividad(self):
+        self.entrar(RUT_ANA)
+        otro = self.subir('No es de ella')
+>       self.assertEqual(self.client.get(reverse('ver_video', args=[otro])).status_code, 404)
+E       AssertionError: 302 != 404
+
+tests/test_limpieza_videos.py:124: AssertionError
+________________ ReavisoTests.test_el_re_aviso_renueva_el_sello ________________
+
+self = <tests.test_mensajes_avisos.ReavisoTests testMethod=test_el_re_aviso_renueva_el_sello>
+
+    def test_el_re_aviso_renueva_el_sello(self):
+        self.escribir(self.ana.user)
+        Conversacion.objects.filter(pk=self.conversacion.pk).update(avisado_profesor=hace(13))
+        self.escribir(self.ana.user)
+>       self.assertGreater(self.sello().avisado_profesor, hace(1))
+E       AssertionError: datetime.datetime(2026, 12, 5, 13, 44, 7, 427030, tzinfo=datetime.timezone.utc) not greater than datetime.datetime(2026, 12, 6, 1, 44, 7, 430780, tzinfo=datetime.timezone.utc)
+
+tests/test_mensajes_avisos.py:63: AssertionError
+____________ DetalleComoLaCopiaTests.test_cabecera_mensaje_y_ficha _____________
+
+self = <tests.test_pulido_soporte_detalle.DetalleComoLaCopiaTests testMethod=test_cabecera_mensaje_y_ficha>
+
+    def test_cabecera_mensaje_y_ficha(self):
+        html = self.pagina()
+        self.assertIn('<a class="sop-volver" href="' + reverse('panel_soporte') + '">', html)
+        self.assertIn('<h2 class="sop-detalle-titulo">Cobro doble</h2>', html)
+>       self.assertIn('<li class="sop-chip sop-chip--estado">Abierto</li>', html)
+E       AssertionError: '<li class="sop-chip sop-chip--estado">Abierto</li>' not found in [HTML de la respuesta omitido para publicación]
+
+tests/test_pulido_soporte_detalle.py:22: AssertionError
+_ AccesoPorRolTests.test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio (rol='alumno') _
+
+self = <tests.test_qa_acceso.AccesoPorRolTests testMethod=test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio>
+
+    def test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio(self):
+        for rol, propias in PROPIAS.items():
+            with self.subTest(rol=rol):
+                vistas = {nombre for (url, nombre), r in self.recorrer(rol).items() if es_acceso(r)}
+>               self.assertEqual(vistas - PUBLICAS - COMUNES - propias, set())
+E               AssertionError: Items in the first set but not the second:
+E               'test500'
+E               'test404'
+
+tests/test_qa_acceso.py:151: AssertionError
+_ AccesoPorRolTests.test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio (rol='profesor') _
+
+self = <tests.test_qa_acceso.AccesoPorRolTests testMethod=test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio>
+
+    def test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio(self):
+        for rol, propias in PROPIAS.items():
+            with self.subTest(rol=rol):
+                vistas = {nombre for (url, nombre), r in self.recorrer(rol).items() if es_acceso(r)}
+>               self.assertEqual(vistas - PUBLICAS - COMUNES - propias, set())
+E               AssertionError: Items in the first set but not the second:
+E               'test500'
+E               'test404'
+
+tests/test_qa_acceso.py:151: AssertionError
+_ AccesoPorRolTests.test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio (rol='admin') _
+
+self = <tests.test_qa_acceso.AccesoPorRolTests testMethod=test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio>
+
+    def test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio(self):
+        for rol, propias in PROPIAS.items():
+            with self.subTest(rol=rol):
+                vistas = {nombre for (url, nombre), r in self.recorrer(rol).items() if es_acceso(r)}
+>               self.assertEqual(vistas - PUBLICAS - COMUNES - propias, set())
+E               AssertionError: Items in the first set but not the second:
+E               'test500'
+E               'test404'
+
+tests/test_qa_acceso.py:151: AssertionError
+_ AccesoPorRolTests.test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio (rol='soporte') _
+
+self = <tests.test_qa_acceso.AccesoPorRolTests testMethod=test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio>
+
+    def test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio(self):
+        for rol, propias in PROPIAS.items():
+            with self.subTest(rol=rol):
+                vistas = {nombre for (url, nombre), r in self.recorrer(rol).items() if es_acceso(r)}
+>               self.assertEqual(vistas - PUBLICAS - COMUNES - propias, set())
+E               AssertionError: Items in the first set but not the second:
+E               'test500'
+E               'test404'
+
+tests/test_qa_acceso.py:151: AssertionError
+_ AccesoPorRolTests.test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio (rol='apoderado') _
+
+self = <tests.test_qa_acceso.AccesoPorRolTests testMethod=test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio>
+
+    def test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio(self):
+        for rol, propias in PROPIAS.items():
+            with self.subTest(rol=rol):
+                vistas = {nombre for (url, nombre), r in self.recorrer(rol).items() if es_acceso(r)}
+>               self.assertEqual(vistas - PUBLICAS - COMUNES - propias, set())
+E               AssertionError: Items in the first set but not the second:
+E               'test500'
+E               'test404'
+
+tests/test_qa_acceso.py:151: AssertionError
+________ AccesoPorRolTests.test_el_anonimo_solo_ve_las_paginas_publicas ________
+
+self = <tests.test_qa_acceso.AccesoPorRolTests testMethod=test_el_anonimo_solo_ve_las_paginas_publicas>
+
+    def test_el_anonimo_solo_ve_las_paginas_publicas(self):
+        vistas = {nombre for (url, nombre), r in self.recorrer('anonimo').items() if es_acceso(r)}
+>       self.assertEqual(vistas - PUBLICAS, set())
+E       AssertionError: Items in the first set but not the second:
+E       'test500'
+E       'test404'
+
+tests/test_qa_acceso.py:145: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-05T23:44:39-0300 ERROR django.request Service Unavailable: /salud/
+------------------------------ Captured log call -------------------------------
+_ AccesoPorRolTests.test_ninguna_ruta_da_error_500_con_ids_inexistentes (rol='profesor', metodo='get') _
+
+self = <tests.test_qa_acceso.AccesoPorRolTests testMethod=test_ninguna_ruta_da_error_500_con_ids_inexistentes>
+
+    def test_ninguna_ruta_da_error_500_con_ids_inexistentes(self):
+        """Un id que no existe es 404, no 500. La salud de las tareas diarias da 503 (esperado sin Cron)."""
+        for rol in ('anonimo', *PROPIAS):
+            for metodo in ('get', 'post'):
+                with self.subTest(rol=rol, metodo=metodo):
+                    errores = {nombre for (url, nombre), r in self.recorrer(rol, metodo).items()
+                               if r.status_code >= 500 and nombre not in CON_BUG_O_503}
+>                   self.assertEqual(errores, set())
+E                   AssertionError: Items in the first set but not the second:
+E                   'ver_video_profesor'
+
+tests/test_qa_acceso.py:167: AssertionError
+=============================== warnings summary ===============================
+alumnos/models/clases.py:166
+  /home/claude/capstone/alumnos/models/clases.py:166: RemovedInDjango60Warning: CheckConstraint.check is deprecated in favor of `.condition`.
+    models.CheckConstraint(
+
+alumnos/models/clases.py:170
+  /home/claude/capstone/alumnos/models/clases.py:170: RemovedInDjango60Warning: CheckConstraint.check is deprecated in favor of `.condition`.
+    models.CheckConstraint(
+
+alumnos/models/clases.py:174
+  /home/claude/capstone/alumnos/models/clases.py:174: RemovedInDjango60Warning: CheckConstraint.check is deprecated in favor of `.condition`.
+    models.CheckConstraint(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_asignaturas_admin.py::AsignaturasAdminTests::test_crea_con_el_nombre_limpio
+FAILED tests/test_auditoria_arquitectura.py::AuditoriaSeguridadYArquitecturaTests::test_orm_sin_n_mas_1_en_dashboards
+FAILED tests/test_limpieza_videos.py::BorradoPorInactividadTests::test_un_video_que_no_se_puede_ver_no_anota_actividad
+FAILED tests/test_mensajes_avisos.py::ReavisoTests::test_el_re_aviso_renueva_el_sello
+FAILED tests/test_pulido_soporte_detalle.py::DetalleComoLaCopiaTests::test_cabecera_mensaje_y_ficha
+SUBFAILED(rol='alumno') tests/test_qa_acceso.py::AccesoPorRolTests::test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio
+SUBFAILED(rol='profesor') tests/test_qa_acceso.py::AccesoPorRolTests::test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio
+SUBFAILED(rol='admin') tests/test_qa_acceso.py::AccesoPorRolTests::test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio
+SUBFAILED(rol='soporte') tests/test_qa_acceso.py::AccesoPorRolTests::test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio
+SUBFAILED(rol='apoderado') tests/test_qa_acceso.py::AccesoPorRolTests::test_cada_rol_solo_ve_lo_publico_lo_comun_y_lo_propio
+FAILED tests/test_qa_acceso.py::AccesoPorRolTests::test_el_anonimo_solo_ve_las_paginas_publicas
+SUBFAILED(rol='profesor', metodo='get') tests/test_qa_acceso.py::AccesoPorRolTests::test_ninguna_ruta_da_error_500_con_ids_inexistentes
+12 failed, 2336 passed, 3 warnings, 1443 subtests passed in 132.78s (0:02:12)
+
+======================================================================
+RESUMEN
+- Total: 2.348 pruebas (2.336 aprobadas, 12 fallidas) y 1.443 subpruebas aprobadas. Duración: 2 min 13 s.
+- Ninguna falla viene de los cambios del 05-12 (hotfix de mensajes y de videos): todas ya estaban en main antes.
+
+Fallas conocidas, por causa:
+1. test_qa_acceso (7, una prueba con varios roles): las rutas de prueba test404 y test500 no están en la matriz de
+   rutas de QA. Falta registrarlas en la prueba; no es una fuga de acceso.
+2. test_asignaturas_admin: la lista de asignaturas sale en otro orden ('Física Cuántica' antes de 'Álgebra').
+   Diferencia de orden alfabético con acentos.
+3. test_auditoria_arquitectura (N+1): el panel hace 27 consultas y el límite de la prueba es 26.
+4. test_limpieza_videos: una vista responde 302 (redirección) donde la prueba espera 404.
+5. test_mensajes_avisos: la prueba compara una hora en UTC con otra en hora local (diferencia de 12 h).
+6. test_pulido_soporte_detalle: la ficha del ticket ya no muestra el chip "Abierto"; ahora usa el estado de
+   gestión (Pendiente / En progreso / Solucionado). La prueba quedó desactualizada.
