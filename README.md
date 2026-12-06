@@ -28,9 +28,9 @@ El proyecto utiliza **Git y GitHub para el control de versiones**, diferenciando
 
 ### Proyección financiera
 
-El [flujo de caja](Fase%202/Evidencias%20Proyecto/LBWUS_Flujo_de_Caja.xlsx) proyecta 8.000 tutorías el primer año y 16.000 el segundo. La inversión inicial estimada es de $22.969.033 CLP. Los socios aportan $1.000.000 y el crédito cubre $21.969.033.
+El [flujo de caja](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Flujo_de_Caja_LBWUS.xlsx) proyecta 8.000 tutorías el primer año y 16.000 el segundo. La inversión inicial estimada es de $22.969.033 CLP. Los socios aportan $1.000.000 y el crédito cubre $21.969.033.
 
-La [presentación de Fase 2](Fase%202/Evidencias%20Grupales/LBWUS_Presentacion_Capstone.pptx) resume el flujo en la lámina 14. El VAN al 10 % y la TIR son provisionales mientras se concilian el financiamiento y la publicidad del primer año.
+La [presentación de Fase 2](Fase%202/Evidencias%20Proyecto/Presentacion_Fase2_LBWUS.pptx) resume el flujo en la lámina 14. El VAN al 10 % y la TIR son provisionales mientras se concilian el financiamiento y la publicidad del primer año.
 
 ## Funcionalidades
 
@@ -276,7 +276,7 @@ pytest
 
 El flujo de [GitHub Actions](https://github.com/Haekz/Capstone/blob/main/.github/workflows/tests.yml) se activa en `push` y `pull_request`, utiliza Python 3.14 y un servicio PostgreSQL 16, instala `requirements-dev.txt` y ejecuta la comprobación de Django y `python manage.py test --noinput`.
 
-Las pruebas automatizadas se complementan con los casos del [Plan de Pruebas de Fase 2](Fase%202/Evidencias%20Proyecto/Plan_Pruebas_LBWUS.docx) y las evidencias del proyecto. Sus resultados deben identificarse con la versión y el entorno en que se obtuvieron.
+Las pruebas automatizadas se complementan con los casos del [Plan de Pruebas de Fase 2](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_LBWUS.docx) y las evidencias del proyecto. Sus resultados deben identificarse con la versión y el entorno en que se obtuvieron.
 
 ## Metodología de trabajo
 
