@@ -1,5 +1,10 @@
 # Pruebas de aplicación · LBWUS
 
+## Ejecución del backend · 5 de diciembre de 2026
+
+[Registro de pytest](pytest_backend_2026-12-05.txt) para el commit `e08a8e5`: 2.336 pruebas aprobadas, 12 fallidas y 3 advertencias en 132,78 segundos. Pytest informa además 1.443 subpruebas aprobadas. La copia pública omite la contraseña de prueba y el HTML volcado en un error.
+
+
 ## Resultados de usabilidad
 
 El recorrido registró 24 flujos en escritorio y móvil. Cada medición contiene 48 combinaciones de flujo y vista. La tabla cuenta combinaciones en las que apareció al menos una observación.
