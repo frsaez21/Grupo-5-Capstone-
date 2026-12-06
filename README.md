@@ -39,105 +39,149 @@ LBWUS conecta a estudiantes y apoderados con profesores. En una misma plataforma
 
 ```text
 Grupo-5-Capstone-/
-  README.md                       Índice general
-  Fase 1/                         Definición del proyecto y carta Gantt
+  README.md                         Índice general y pauta de evaluación
+  Fase 1/
+    Evidencias Individuales/        1.1 Competencias, 1.2 Diario y 1.3 Autoevaluación
+    Evidencias Grupales/            1.4 Formativa y 1.5 Definición APT, Gantt, plan y presentación
   Fase 2/
-    Evidencias Individuales/      Diarios de reflexión
-    Evidencias Grupales/          Informe y presentación de la fase
+    Evidencias Individuales/        2.1 Diario de reflexión de cada integrante
+    Evidencias Grupales/            2.4 Desarrollo, 2.6 Informe final, avance, monitoreo y presentación
     Evidencias Proyecto/
-      Evidencias de documentación/   Documentos e índice técnico
+      Presentacion_Fase2_LBWUS.pptx
+      Evidencias de documentación/  Visión, backlogs, actas, pruebas, UML, manual, mercado y flujo de caja
       Evidencias de sistema/
-        Aplicación/               Capturas y resultados de ejecución
-        Base de datos/            Modelo, diccionario y consultas SQL
-        Docker/                   Configuración de la demostración local
-        Pruebas/                  Código de pruebas y pipeline
-  Fase 3/                         Presentación final y evidencias de cierre
+        Aplicación/
+          capturas/                 Evidencias de Jira, GitHub y QA
+          pruebas/                  Registro de pytest y mediciones de usabilidad
+        Base de datos/              Diagrama entidad-relación, informe del modelo y verificación SQL
+        Docker/                     Dockerfile, Compose, variables de entorno y guía
+        Pruebas/
+          codigo/                   Selección de pruebas automatizadas de LBWUS
+          pipeline/                 Configuración de GitHub Actions
+  Fase 3/
+    Evidencias Individuales/        3.1 Diario de reflexión de cada integrante
+    Evidencias Grupales/            Presentación final, video comercial y video de presentación
 ```
 
 ### 📚 Documentación formal de LBWUS
 
-| Área | Documento | Ubicación en el repositorio |
+| Código de entrega | Documento | Ubicación |
 |---|---|---|
-| Producto | Visión del producto | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Product_Vision_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Product_Vision_LBWUS.docx) |
-| Negocio | Análisis de mercado | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Analisis_de_Mercado_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Analisis_de_Mercado_LBWUS.docx) |
-| Negocio | Flujo de caja | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Flujo_de_Caja_LBWUS.xlsx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Flujo_de_Caja_LBWUS.xlsx) |
-| Gestión | Metodología | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Metodologia_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Metodologia_LBWUS.docx) |
-| Gestión | Matriz RACI | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Matriz_RACI_LBWUS.xlsx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Matriz_RACI_LBWUS.xlsx) |
-| Planificación Scrum | Product Backlog | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Product_Backlog_LBWUS.xlsx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Product_Backlog_LBWUS.xlsx) |
-| Planificación Scrum | Sprint Backlog | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Backlog_LBWUS.xlsx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Backlog_LBWUS.xlsx) |
-| Planificación Scrum | Definition of Done | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Definition_of_Done_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Definition_of_Done_LBWUS.docx) |
-| Arquitectura y operación | Documentación técnica | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Documentacion_Tecnica_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Documentacion_Tecnica_LBWUS.docx) |
-| Arquitectura y operación | Manual técnico | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Manual_Tecnico_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manual_Tecnico_LBWUS.docx) |
-| Modelado | Reserva de clase (BPMN) | [Fase 2/Evidencias Proyecto/Evidencias de documentación/BPMN_LBWUS_Reserva_clase.pdf](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/BPMN_LBWUS_Reserva_clase.pdf) |
-| Modelado | Clases | [Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de clases.pdf](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20clases.pdf) |
-| Modelado | Componentes | [Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de componentes lbwus.pdf](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20componentes%20lbwus.pdf) |
-| Modelado | Comunicación | [Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de comunicacion.pdf](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20comunicacion.pdf) |
-| Modelado | Despliegue | [Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de despliegue.pdf](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20despliegue.pdf) |
-| Modelado | Secuencia | [Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de secuencia lbwus.pdf](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20secuencia%20lbwus.pdf) |
-| Calidad y pruebas | Requisitos no funcionales | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Requisitos_no_funcionales_LBWUS.xlsx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Requisitos_no_funcionales_LBWUS.xlsx) |
-| Calidad y pruebas | Plan de calidad | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Plan_de_Calidad_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Plan_de_Calidad_LBWUS.docx) |
-| Calidad y pruebas | Plan de pruebas | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Pruebas_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_LBWUS.docx) |
-| Cierre | Retrospectiva del proyecto | [Fase 2/Evidencias Proyecto/Evidencias de documentación/Retrospectiva_Proyecto_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Proyecto_LBWUS.docx) |
-| Inicio | Definición del Proyecto APT | [Fase 1/Evidencias Grupales/1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx](Fase%201/Evidencias%20Grupales/1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx) |
-| Planificación | Carta Gantt | [Fase 1/Evidencias Grupales/1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx](Fase%201/Evidencias%20Grupales/1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx) |
-| Datos | Diagrama entidad-relación | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Base de datos/Modelo_Entidad_Relacion_LBWUS.pdf](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Modelo_Entidad_Relacion_LBWUS.pdf) |
-| Datos | Informe del modelo y diccionario | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Base de datos/Modelo_de_Datos_Informe_LBWUS.docx](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Modelo_de_Datos_Informe_LBWUS.docx) |
+| — | Visión del producto y necesidades de los usuarios | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Product_Vision_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Product_Vision_LBWUS.docx) |
+| — | Análisis del mercado de tutorías y propuesta comercial | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Analisis_de_Mercado_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Analisis_de_Mercado_LBWUS.docx) |
+| — | Evaluación económica del proyecto (flujo de caja, VAN, TIR y recuperación) | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Flujo_de_Caja_LBWUS.xlsx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Flujo_de_Caja_LBWUS.xlsx) |
+| — | Metodología de trabajo y justificación de Scrum | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Metodologia_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Metodologia_LBWUS.docx) |
+| — | Matriz RACI de responsabilidades | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Matriz_RACI_LBWUS.xlsx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Matriz_RACI_LBWUS.xlsx) |
+| — | Product Backlog e historias de usuario | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Product_Backlog_LBWUS.xlsx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Product_Backlog_LBWUS.xlsx) |
+| — | Sprint Backlog y planificación del trabajo | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Backlog_LBWUS.xlsx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Backlog_LBWUS.xlsx) |
+| — | Definition of Done y criterios de término | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Definition_of_Done_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Definition_of_Done_LBWUS.docx) |
+| — | Diseño y arquitectura técnica de la plataforma | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Documentacion_Tecnica_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Documentacion_Tecnica_LBWUS.docx) |
+| — | Manual técnico de instalación y operación | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Manual_Tecnico_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manual_Tecnico_LBWUS.docx) |
+| — | Proceso de reserva de una clase (BPMN) | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/BPMN_LBWUS_Reserva_clase.pdf`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/BPMN_LBWUS_Reserva_clase.pdf) |
+| — | Diagrama UML de clases | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de clases.pdf`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20clases.pdf) |
+| — | Diagrama UML de componentes | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de componentes lbwus.pdf`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20componentes%20lbwus.pdf) |
+| — | Diagrama UML de comunicación | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de comunicacion.pdf`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20comunicacion.pdf) |
+| — | Diagrama UML de despliegue | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de despliegue.pdf`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20despliegue.pdf) |
+| — | Diagrama UML de secuencia | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/diagrama de secuencia lbwus.pdf`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/diagrama%20de%20secuencia%20lbwus.pdf) |
+| — | Requisitos no funcionales del sistema | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Requisitos_no_funcionales_LBWUS.xlsx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Requisitos_no_funcionales_LBWUS.xlsx) |
+| — | Plan de calidad del proyecto | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Plan_de_Calidad_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Plan_de_Calidad_LBWUS.docx) |
+| — | Plan general de pruebas y validación | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Pruebas_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_LBWUS.docx) |
+| — | Retrospectiva de cierre del proyecto | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Retrospectiva_Proyecto_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Proyecto_LBWUS.docx) |
+| 1.5 APT122 | Definición del Proyecto APT (Guía 1.5) | [`Fase 1/Evidencias Grupales/1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx`](Fase%201/Evidencias%20Grupales/1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx) |
+| 1.5 APT122 | Carta Gantt del proyecto (Guía 1.5) | [`Fase 1/Evidencias Grupales/1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx`](Fase%201/Evidencias%20Grupales/1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx) |
+| — | Modelo entidad-relación de LBWUS | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Base de datos/Modelo_Entidad_Relacion_LBWUS.pdf`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Modelo_Entidad_Relacion_LBWUS.pdf) |
+| — | Informe del modelo relacional y diccionario de datos | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Base de datos/Modelo_de_Datos_Informe_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Modelo_de_Datos_Informe_LBWUS.docx) |
 
 **Documentación de los cinco sprints**
 
-| Sprint | Planificación | Seguimiento | Revisión | Retrospectiva | Pruebas |
-|---|---|---|---|---|---|
-| 1 | [Planning](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_1_LBWUS.docx) | [Daily Scrum](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_1_LBWUS.docx) | [Review](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_1_LBWUS.docx) | [Retrospectiva](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_1_LBWUS.docx) | [Informe de pruebas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_1_LBWUS.docx) |
-| 2 | [Planning](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_2_LBWUS.docx) | [Daily Scrum](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_2_LBWUS.docx) | [Review](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_2_LBWUS.docx) | [Retrospectiva](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_2_LBWUS.docx) | [Informe de pruebas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_2_LBWUS.docx) |
-| 3 | [Planning](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_3_LBWUS.docx) | [Daily Scrum](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_3_LBWUS.docx) | [Review](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_3_LBWUS.docx) | [Retrospectiva](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_3_LBWUS.docx) | [Informe de pruebas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_3_LBWUS.docx) |
-| 4 | [Planning](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_4_LBWUS.docx) | [Daily Scrum](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_4_LBWUS.docx) | [Review](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_4_LBWUS.docx) | [Retrospectiva](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_4_LBWUS.docx) | [Informe de pruebas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_4_LBWUS.docx) |
-| 5 | [Planning](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_5_LBWUS.docx) | [Daily Scrum](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_5_LBWUS.docx) | [Review](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_5_LBWUS.docx) | [Retrospectiva](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_5_LBWUS.docx) | [Informe de pruebas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_5_LBWUS.docx) |
+| Período | Documento | Ubicación |
+|---|---|---|
+| Sprint 1 | Acta de Sprint Planning | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Planning_Sprint_1_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_1_LBWUS.docx) |
+| Sprint 1 | Registro de Daily Scrum | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Daily_Scrum_Sprint_1_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_1_LBWUS.docx) |
+| Sprint 1 | Acta de Sprint Review | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Review_Sprint_1_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_1_LBWUS.docx) |
+| Sprint 1 | Retrospectiva del sprint | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Retrospectiva_Sprint_1_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_1_LBWUS.docx) |
+| Sprint 1 | Informe de pruebas | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Pruebas_Sprint_1_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_1_LBWUS.docx) |
+| Sprint 2 | Acta de Sprint Planning | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Planning_Sprint_2_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_2_LBWUS.docx) |
+| Sprint 2 | Registro de Daily Scrum | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Daily_Scrum_Sprint_2_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_2_LBWUS.docx) |
+| Sprint 2 | Acta de Sprint Review | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Review_Sprint_2_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_2_LBWUS.docx) |
+| Sprint 2 | Retrospectiva del sprint | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Retrospectiva_Sprint_2_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_2_LBWUS.docx) |
+| Sprint 2 | Informe de pruebas | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Pruebas_Sprint_2_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_2_LBWUS.docx) |
+| Sprint 3 | Acta de Sprint Planning | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Planning_Sprint_3_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_3_LBWUS.docx) |
+| Sprint 3 | Registro de Daily Scrum | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Daily_Scrum_Sprint_3_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_3_LBWUS.docx) |
+| Sprint 3 | Acta de Sprint Review | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Review_Sprint_3_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_3_LBWUS.docx) |
+| Sprint 3 | Retrospectiva del sprint | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Retrospectiva_Sprint_3_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_3_LBWUS.docx) |
+| Sprint 3 | Informe de pruebas | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Pruebas_Sprint_3_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_3_LBWUS.docx) |
+| Sprint 4 | Acta de Sprint Planning | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Planning_Sprint_4_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_4_LBWUS.docx) |
+| Sprint 4 | Registro de Daily Scrum | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Daily_Scrum_Sprint_4_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_4_LBWUS.docx) |
+| Sprint 4 | Acta de Sprint Review | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Review_Sprint_4_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_4_LBWUS.docx) |
+| Sprint 4 | Retrospectiva del sprint | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Retrospectiva_Sprint_4_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_4_LBWUS.docx) |
+| Sprint 4 | Informe de pruebas | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Pruebas_Sprint_4_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_4_LBWUS.docx) |
+| Sprint 5 | Acta de Sprint Planning | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Planning_Sprint_5_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Planning_Sprint_5_LBWUS.docx) |
+| Sprint 5 | Registro de Daily Scrum | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Daily_Scrum_Sprint_5_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Daily_Scrum_Sprint_5_LBWUS.docx) |
+| Sprint 5 | Acta de Sprint Review | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Sprint_Review_Sprint_5_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Sprint_Review_Sprint_5_LBWUS.docx) |
+| Sprint 5 | Retrospectiva del sprint | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Retrospectiva_Sprint_5_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Retrospectiva_Sprint_5_LBWUS.docx) |
+| Sprint 5 | Informe de pruebas | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/Pruebas_Sprint_5_LBWUS.docx`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_Sprint_5_LBWUS.docx) |
 
 ### 📁 Fase 1 — Definición del proyecto
 
 | Tipo | Documento | Ubicación |
 |---|---|---|
-| Grupal | Evaluación formativa | [1.4_APT122_FormativaFase1_Grupo5.docx](Fase%201/Evidencias%20Grupales/1.4_APT122_FormativaFase1_Grupo5.docx) |
-| Grupal | Carta Gantt | [1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx](Fase%201/Evidencias%20Grupales/1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx) |
-| Grupal | Definición del Proyecto APT | [1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx](Fase%201/Evidencias%20Grupales/1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx) |
-| Grupal | Plan de trabajo | [1.5_APT122_PlanTrabajo_LBWUS_Grupo5.xlsx](Fase%201/Evidencias%20Grupales/1.5_APT122_PlanTrabajo_LBWUS_Grupo5.xlsx) |
-| Grupal | Presentación de Fase 1 | [1.5_APT122_Presentacion_Fase1_LBWUS_Grupo5.pptx](Fase%201/Evidencias%20Grupales/1.5_APT122_Presentacion_Fase1_LBWUS_Grupo5.pptx) |
-| Individual | 1.1 · Autoevaluación de competencias | [Francheska](Fase%201/Evidencias%20Individuales/Cisterna_Francheska_1.1_APT122_AutoevaluacionCompetenciasFase1.docx) · [Benjamín](Fase%201/Evidencias%20Individuales/Nicovani_Benjamin_1.1_APT122_AutoevaluacionCompetenciasFase1.docx) · [Franco](Fase%201/Evidencias%20Individuales/S%C3%A1ez_Franco_1.1_APT122_AutoevaluacionCompetenciasFase1.docx) |
-| Individual | 1.2 · Diario de reflexión | [Francheska](Fase%201/Evidencias%20Individuales/Cisterna_Francheska_1.2_APT122_DiarioReflexionFase1.docx) · [Benjamín](Fase%201/Evidencias%20Individuales/Nicovani_Benjamin_1.2_APT122_DiarioReflexionFase1.docx) · [Franco](Fase%201/Evidencias%20Individuales/S%C3%A1ez_Franco_1.2_APT122_DiarioReflexionFase1.docx) |
-| Individual | 1.3 · Autoevaluación de fase | [Francheska](Fase%201/Evidencias%20Individuales/Cisterna_Francheska_1.3_APT122_AutoevaluacionFase1.docx) · [Benjamín](Fase%201/Evidencias%20Individuales/Nicovani_Benjamin_1.3_APT122_AutoevaluacionFase1.docx) · [Franco](Fase%201/Evidencias%20Individuales/S%C3%A1ez_Franco_1.3_APT122_AutoevaluacionFase1.docx) |
+| Grupal | Evaluación formativa | [`Fase 1/Evidencias Grupales/1.4_APT122_FormativaFase1_Grupo5.docx`](Fase%201/Evidencias%20Grupales/1.4_APT122_FormativaFase1_Grupo5.docx) |
+| Grupal | Carta Gantt | [`Fase 1/Evidencias Grupales/1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx`](Fase%201/Evidencias%20Grupales/1.5_APT122_CartaGantt_LBWUS_Grupo5.xlsx) |
+| Grupal | Definición del Proyecto APT | [`Fase 1/Evidencias Grupales/1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx`](Fase%201/Evidencias%20Grupales/1.5_APT122_DefinicionProyectoAPT_Fase1_LBWUS_Grupo5.docx) |
+| Grupal | Plan de trabajo | [`Fase 1/Evidencias Grupales/1.5_APT122_PlanTrabajo_LBWUS_Grupo5.xlsx`](Fase%201/Evidencias%20Grupales/1.5_APT122_PlanTrabajo_LBWUS_Grupo5.xlsx) |
+| Grupal | Presentación de Fase 1 | [`Fase 1/Evidencias Grupales/1.5_APT122_Presentacion_Fase1_LBWUS_Grupo5.pptx`](Fase%201/Evidencias%20Grupales/1.5_APT122_Presentacion_Fase1_LBWUS_Grupo5.pptx) |
+| Individual | 1.1 · Autoevaluación de competencias · Francheska | [`Fase 1/Evidencias Individuales/Cisterna_Francheska_1.1_APT122_AutoevaluacionCompetenciasFase1.docx`](Fase%201/Evidencias%20Individuales/Cisterna_Francheska_1.1_APT122_AutoevaluacionCompetenciasFase1.docx) |
+| Individual | 1.1 · Autoevaluación de competencias · Benjamín | [`Fase 1/Evidencias Individuales/Nicovani_Benjamin_1.1_APT122_AutoevaluacionCompetenciasFase1.docx`](Fase%201/Evidencias%20Individuales/Nicovani_Benjamin_1.1_APT122_AutoevaluacionCompetenciasFase1.docx) |
+| Individual | 1.1 · Autoevaluación de competencias · Franco | [`Fase 1/Evidencias Individuales/Sáez_Franco_1.1_APT122_AutoevaluacionCompetenciasFase1.docx`](Fase%201/Evidencias%20Individuales/S%C3%A1ez_Franco_1.1_APT122_AutoevaluacionCompetenciasFase1.docx) |
+| Individual | 1.2 · Diario de reflexión · Francheska | [`Fase 1/Evidencias Individuales/Cisterna_Francheska_1.2_APT122_DiarioReflexionFase1.docx`](Fase%201/Evidencias%20Individuales/Cisterna_Francheska_1.2_APT122_DiarioReflexionFase1.docx) |
+| Individual | 1.2 · Diario de reflexión · Benjamín | [`Fase 1/Evidencias Individuales/Nicovani_Benjamin_1.2_APT122_DiarioReflexionFase1.docx`](Fase%201/Evidencias%20Individuales/Nicovani_Benjamin_1.2_APT122_DiarioReflexionFase1.docx) |
+| Individual | 1.2 · Diario de reflexión · Franco | [`Fase 1/Evidencias Individuales/Sáez_Franco_1.2_APT122_DiarioReflexionFase1.docx`](Fase%201/Evidencias%20Individuales/S%C3%A1ez_Franco_1.2_APT122_DiarioReflexionFase1.docx) |
+| Individual | 1.3 · Autoevaluación de fase · Francheska | [`Fase 1/Evidencias Individuales/Cisterna_Francheska_1.3_APT122_AutoevaluacionFase1.docx`](Fase%201/Evidencias%20Individuales/Cisterna_Francheska_1.3_APT122_AutoevaluacionFase1.docx) |
+| Individual | 1.3 · Autoevaluación de fase · Benjamín | [`Fase 1/Evidencias Individuales/Nicovani_Benjamin_1.3_APT122_AutoevaluacionFase1.docx`](Fase%201/Evidencias%20Individuales/Nicovani_Benjamin_1.3_APT122_AutoevaluacionFase1.docx) |
+| Individual | 1.3 · Autoevaluación de fase · Franco | [`Fase 1/Evidencias Individuales/Sáez_Franco_1.3_APT122_AutoevaluacionFase1.docx`](Fase%201/Evidencias%20Individuales/S%C3%A1ez_Franco_1.3_APT122_AutoevaluacionFase1.docx) |
 
 ### 📁 Fase 2 — Desarrollo del proyecto
 
 | Tipo | Documento | Ubicación |
 |---|---|---|
-| Grupal | Guía de desarrollo (2.4) | [2.4_GuiaEstudiante_Fase 2_DesarrolloProyecto APT.docx](Fase%202/Evidencias%20Grupales/2.4_GuiaEstudiante_Fase%202_DesarrolloProyecto%20APT.docx) |
-| Grupal | Informe final de Fase 2 (2.6) | [2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx](Fase%202/Evidencias%20Grupales/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT.docx) |
-| Grupal | Informe de avance | [Informe_Avance_Fase2_LBWUS.docx](Fase%202/Evidencias%20Grupales/Informe_Avance_Fase2_LBWUS.docx) |
-| Grupal | Monitoreo del plan de trabajo | [Monitoreo_Plan_Trabajo_LBWUS.xlsx](Fase%202/Evidencias%20Grupales/Monitoreo_Plan_Trabajo_LBWUS.xlsx) |
-| Grupal | Presentación de Fase 2 | [Presentacion_Fase2_LBWUS.pptx](Fase%202/Evidencias%20Grupales/Presentacion_Fase2_LBWUS.pptx) |
-| Individual | 2.1 · Diario de reflexión | [Francheska](Fase%202/Evidencias%20Individuales/Cisterna_Francheska_2.1_APT122_DiarioReflexionFase2.docx) · [Benjamín](Fase%202/Evidencias%20Individuales/Nicovani_Benjamin_2.1_APT122_DiarioReflexionFase2.docx) · [Franco](Fase%202/Evidencias%20Individuales/Saez_Franco_2.1_APT122_DiarioReflexionFase2.docx) |
-| Proyecto | Documentos por tema y sprint | [Índice técnico de Fase 2](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/README.md) |
-| Sistema | Aplicación, datos, Docker y pruebas | [Explorar evidencias](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/) |
-| Proyecto | Presentación en Evidencias Proyecto | [Fase 2/Evidencias Proyecto/Presentacion_Fase2_LBWUS.pptx](Fase%202/Evidencias%20Proyecto/Presentacion_Fase2_LBWUS.pptx) |
-| Aplicación | Índice de evidencias y capturas | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/README.md](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/README.md) |
-| Capturas | Recorrido de la aplicación y evidencias del equipo | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/capturas/](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/capturas/) |
-| Jira | Tableros de los cinco sprints | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/capturas/01 - Evidencias Jira/](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/capturas/01%20-%20Evidencias%20Jira/) |
-| Pruebas | Código de pruebas y guía de ejecución | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Pruebas/codigo/README.md](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Pruebas/codigo/README.md) |
-| Pruebas | Pipeline de GitHub Actions | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Pruebas/pipeline/tests.yml](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Pruebas/pipeline/tests.yml) |
-| Pruebas | Registro de pytest del 5 de diciembre | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/pruebas/pytest_backend_2026-12-05.txt](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/pytest_backend_2026-12-05.txt) |
-| Usabilidad | Mediciones por flujo | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/pruebas/Mediciones_por_flujo.csv](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/Mediciones_por_flujo.csv) |
-| Usabilidad | Comparación móvil | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/pruebas/Comparacion_movil.md](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/Comparacion_movil.md) |
-| Docker | Archivos y guía de demostración local | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Docker/README.md](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Docker/README.md) |
-| Base de datos | Consultas de verificación de PostgreSQL | [Fase 2/Evidencias Proyecto/Evidencias de sistema/Base de datos/Verificacion_PostgreSQL.sql](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Verificacion_PostgreSQL.sql) |
+| Grupal | Guía de desarrollo (2.4) | [`Fase 2/Evidencias Grupales/2.4_GuiaEstudiante_Fase 2_DesarrolloProyecto APT.docx`](Fase%202/Evidencias%20Grupales/2.4_GuiaEstudiante_Fase%202_DesarrolloProyecto%20APT.docx) |
+| Grupal | Informe final de Fase 2 (2.6) | [`Fase 2/Evidencias Grupales/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx`](Fase%202/Evidencias%20Grupales/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT.docx) |
+| Grupal | Informe de avance | [`Fase 2/Evidencias Grupales/Informe_Avance_Fase2_LBWUS.docx`](Fase%202/Evidencias%20Grupales/Informe_Avance_Fase2_LBWUS.docx) |
+| Grupal | Monitoreo del plan de trabajo | [`Fase 2/Evidencias Grupales/Monitoreo_Plan_Trabajo_LBWUS.xlsx`](Fase%202/Evidencias%20Grupales/Monitoreo_Plan_Trabajo_LBWUS.xlsx) |
+| Grupal | Presentación de Fase 2 | [`Fase 2/Evidencias Grupales/Presentacion_Fase2_LBWUS.pptx`](Fase%202/Evidencias%20Grupales/Presentacion_Fase2_LBWUS.pptx) |
+| Individual | 2.1 · Diario de reflexión · Francheska | [`Fase 2/Evidencias Individuales/Cisterna_Francheska_2.1_APT122_DiarioReflexionFase2.docx`](Fase%202/Evidencias%20Individuales/Cisterna_Francheska_2.1_APT122_DiarioReflexionFase2.docx) |
+| Individual | 2.1 · Diario de reflexión · Benjamín | [`Fase 2/Evidencias Individuales/Nicovani_Benjamin_2.1_APT122_DiarioReflexionFase2.docx`](Fase%202/Evidencias%20Individuales/Nicovani_Benjamin_2.1_APT122_DiarioReflexionFase2.docx) |
+| Individual | 2.1 · Diario de reflexión · Franco | [`Fase 2/Evidencias Individuales/Saez_Franco_2.1_APT122_DiarioReflexionFase2.docx`](Fase%202/Evidencias%20Individuales/Saez_Franco_2.1_APT122_DiarioReflexionFase2.docx) |
+| Proyecto | Documentos por tema y sprint | [`Fase 2/Evidencias Proyecto/Evidencias de documentación/README.md`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/README.md) |
+| Sistema | Aplicación, datos, Docker y pruebas | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/) |
+| Proyecto | Presentación en Evidencias Proyecto | [`Fase 2/Evidencias Proyecto/Presentacion_Fase2_LBWUS.pptx`](Fase%202/Evidencias%20Proyecto/Presentacion_Fase2_LBWUS.pptx) |
+| Aplicación | Índice de evidencias y capturas | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/README.md`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/README.md) |
+| Capturas | Recorrido de la aplicación y evidencias del equipo | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/capturas/`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/capturas/) |
+| Jira | Tableros de los cinco sprints | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/capturas/01 - Evidencias Jira/`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/capturas/01%20-%20Evidencias%20Jira/) |
+| Pruebas | Código de pruebas y guía de ejecución | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Pruebas/codigo/README.md`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Pruebas/codigo/README.md) |
+| Pruebas | Pipeline de GitHub Actions | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Pruebas/pipeline/tests.yml`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Pruebas/pipeline/tests.yml) |
+| Pruebas | Registro de pytest del 5 de diciembre | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/pruebas/pytest_backend_2026-12-05.txt`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/pytest_backend_2026-12-05.txt) |
+| Usabilidad | Mediciones por flujo | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/pruebas/Mediciones_por_flujo.csv`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/Mediciones_por_flujo.csv) |
+| Usabilidad | Comparación móvil | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/pruebas/Comparacion_movil.md`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/Comparacion_movil.md) |
+| Docker | Archivos y guía de demostración local | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Docker/README.md`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Docker/README.md) |
+| Base de datos | Consultas de verificación de PostgreSQL | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Base de datos/Verificacion_PostgreSQL.sql`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Verificacion_PostgreSQL.sql) |
+| Capturas GitHub | Historial de commits y evidencias de GitHub Actions | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/capturas/02 - Evidencias GitHub/`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/capturas/02%20-%20Evidencias%20GitHub/) |
+| Capturas QA | Verificaciones del equipo de calidad | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/capturas/03 - Evidencias QA/`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/capturas/03%20-%20Evidencias%20QA/) |
+| Docker | Definición de la imagen de la aplicación | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Docker/Dockerfile`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Docker/Dockerfile) |
+| Docker | Servicios de aplicación y PostgreSQL | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Docker/docker-compose.yml`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Docker/docker-compose.yml) |
+| Docker | Plantilla de variables del entorno local | [`Fase 2/Evidencias Proyecto/Evidencias de sistema/Docker/.env.example`](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Docker/.env.example) |
 
 ### 📁 Fase 3 — Presentación a comisión
 
 | Tipo | Documento | Ubicación |
 |---|---|---|
-| Grupal | Video comercial | [LBWUS_comercial.mp4](Fase%203%20/Evidencias%20Grupales/LBWUS_comercial.mp4) |
-| Grupal | Video de presentación | [LBWUS_presentacion.mp4](Fase%203%20/Evidencias%20Grupales/LBWUS_presentacion.mp4) |
-| Grupal | Presentación final del proyecto | [Presentacion_Final_Capstone_LBWUS.pptx](Fase%203%20/Evidencias%20Grupales/Presentacion_Final_Capstone_LBWUS.pptx) |
-| Individual | 3.1 · Diario de reflexión | [Francheska](Fase%203%20/Evidencias%20Individuales/Cisterna_Francheska_3.1_APT122_DiarioReflexionFase3.docx) · [Benjamín](Fase%203%20/Evidencias%20Individuales/Nicovani_Benjamin_3.1_APT122_DiarioReflexionFase3.docx) · [Franco](Fase%203%20/Evidencias%20Individuales/S%C3%A1ez_Franco_3.1_APT122_DiarioReflexionFase3.docx) |
+| Grupal | Video comercial | [`Fase 3 /Evidencias Grupales/LBWUS_comercial.mp4`](Fase%203%20/Evidencias%20Grupales/LBWUS_comercial.mp4) |
+| Grupal | Video de presentación | [`Fase 3 /Evidencias Grupales/LBWUS_presentacion.mp4`](Fase%203%20/Evidencias%20Grupales/LBWUS_presentacion.mp4) |
+| Grupal | Presentación final del proyecto | [`Fase 3 /Evidencias Grupales/Presentacion_Final_Capstone_LBWUS.pptx`](Fase%203%20/Evidencias%20Grupales/Presentacion_Final_Capstone_LBWUS.pptx) |
+| Individual | 3.1 · Diario de reflexión · Francheska | [`Fase 3 /Evidencias Individuales/Cisterna_Francheska_3.1_APT122_DiarioReflexionFase3.docx`](Fase%203%20/Evidencias%20Individuales/Cisterna_Francheska_3.1_APT122_DiarioReflexionFase3.docx) |
+| Individual | 3.1 · Diario de reflexión · Benjamín | [`Fase 3 /Evidencias Individuales/Nicovani_Benjamin_3.1_APT122_DiarioReflexionFase3.docx`](Fase%203%20/Evidencias%20Individuales/Nicovani_Benjamin_3.1_APT122_DiarioReflexionFase3.docx) |
+| Individual | 3.1 · Diario de reflexión · Franco | [`Fase 3 /Evidencias Individuales/Sáez_Franco_3.1_APT122_DiarioReflexionFase3.docx`](Fase%203%20/Evidencias%20Individuales/S%C3%A1ez_Franco_3.1_APT122_DiarioReflexionFase3.docx) |
 
 ---
 
