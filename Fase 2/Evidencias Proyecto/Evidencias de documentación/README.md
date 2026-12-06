@@ -1,12 +1,28 @@
-# LBWUS — Evidencias de documentación de la Fase 2
+# LBWUS 🎓
 
-**Learn Better With Us** es una plataforma web de tutorías del Grupo 5 de Ingeniería en Informática, Duoc UC, sede Plaza Norte. Esta carpeta reúne la visión del producto, el diseño técnico, el análisis financiero y el trabajo documentado durante cinco sprints.
+Plataforma de tutorías en línea que reúne la búsqueda de profesores, la reserva de horarios, el pago de paquetes y la clase virtual en un mismo lugar.
 
-## Descripción del sistema
+Desarrollada por el **Grupo 5** como proyecto **Capstone** de Ingeniería en Informática, Duoc UC — sede Plaza Norte.
 
-Un estudiante o su apoderado puede buscar un profesor por materia, consultar su perfil y disponibilidad, elegir un paquete y reservar una clase. El profesor administra su agenda, imparte la tutoría y entrega videos de apoyo. La mensajería, las reseñas y los tickets de soporte permiten acompañar al estudiante después de la reserva.
+> **Estado:** cinco sprints documentados en la Fase 2 · Webpay integrado en ambiente de prueba.
 
-## Integrantes y roles
+---
+
+## 📋 Descripción del sistema
+
+LBWUS acompaña al estudiante desde la elección del profesor hasta el seguimiento de la clase.
+
+- **Búsqueda de profesores:** consulta de especialidades, perfiles, reseñas y horarios disponibles.
+- **Reservas y pagos:** elección de paquetes de 1, 4 u 8 clases, reserva de sesiones y pago con Webpay en ambiente de prueba.
+- **Aula virtual:** videollamadas con Jitsi y entrega de videos de apoyo.
+- **Acompañamiento:** los apoderados pueden participar en la gestión de tutorías de los alumnos vinculados a su cuenta.
+- **Soporte:** mensajería, notificaciones y gestión de tickets por el equipo de atención.
+
+Dirigida a estudiantes y apoderados que buscan apoyo académico y a profesores que necesitan administrar sus clases.
+
+---
+
+## 👥 Integrantes y roles
 
 | Integrante | Rol | Responsabilidad |
 |---|---|---|
@@ -14,51 +30,102 @@ Un estudiante o su apoderado puede buscar un profesor por materia, consultar su 
 | Benjamín Nicovani Moya | Product Owner | Prioriza el Product Backlog y aclara los requisitos y criterios de aceptación. |
 | Franco Sáez Martínez | Developer | Implementa funcionalidades, integra servicios y comprueba el comportamiento de la aplicación. |
 
-## Metodología de trabajo
+---
 
-El equipo gestionó el Product Backlog en Jira. En el Sprint Planning acordó el objetivo y seleccionó el trabajo del Sprint Backlog. Durante el sprint, las Daily Scrum permitieron coordinar avances e impedimentos. Al cierre, la Sprint Review recogió lo entregado y la retrospectiva registró mejoras para el equipo. La tabla de evidencias por sprint enlaza cada acta con el informe de pruebas del mismo período.
+## 🔄 Metodología de trabajo
 
-## Tecnologías
+El equipo utilizó **Scrum** y gestionó en **Jira** el trabajo de cinco sprints.
 
-| Capa | Tecnologías y uso en LBWUS |
+- **Artefactos:** el Product Backlog reúne las prioridades del producto y el Sprint Backlog recoge el trabajo seleccionado. La Definition of Done establece cuándo se considera terminado.
+- **Eventos:** Sprint Planning para acordar el objetivo, Daily Scrum para coordinar el trabajo, Sprint Review para revisar lo entregado y retrospectiva para acordar mejoras.
+- **Trazabilidad:** cada sprint cuenta con actas e informe de pruebas, enlazados al final de esta página.
+
+---
+
+## 🧱 Stack tecnológico
+
+| Capa | Tecnología |
 |---|---|
-| Interfaz web | Plantillas de Django, HTML, CSS y JavaScript para los portales de estudiantes, apoderados, profesores y personal de la plataforma. |
-| Aplicación | Python y Django para gestionar identidades, reservas, paquetes y reglas de acceso. |
-| Datos y archivos | PostgreSQL conserva los registros de negocio. Cloudflare R2 almacena los archivos de video. |
-| Integraciones | Webpay en ambiente de prueba para los pagos y Jitsi para las clases por videollamada. |
-| Desarrollo y validación | Git y GitHub para el historial de cambios, Jira para el seguimiento, GitHub Actions y pruebas de Django y pytest para la validación. |
+| **Frontend** | HTML, CSS, JavaScript y plantillas de Django |
+| **Backend** | Python y Django |
+| **Base de datos** | PostgreSQL |
+| **Almacenamiento** | Cloudflare R2 para archivos MP4 |
+| **Infraestructura local** | Docker Compose con Django y PostgreSQL 16 |
+| **Integraciones** | Transbank Webpay para pagos de prueba y Jitsi para videollamadas |
+| **Gestión y QA** | Jira, GitHub, GitHub Actions, pruebas de Django y pytest |
 
-## Arquitectura de la solución
+---
 
-La reserva ilustra cómo se conectan las capas. El alumno selecciona una sesión desde el navegador. Django comprueba sus permisos, el cupo y las condiciones del paquete antes de registrar la inscripción en PostgreSQL. El diagrama BPMN describe el recorrido de la reserva y el modelo entidad-relación muestra cómo se vinculan el alumno, la sesión y el paquete. [Proceso de reserva](BPMN_LBWUS_Reserva_clase.pdf) · [Modelo entidad-relación](../Evidencias%20de%20sistema/Base%20de%20datos/Modelo_Entidad_Relacion_LBWUS.pdf)
+## 🏗️ Arquitectura de la solución
 
-## Estructura de las evidencias
+LBWUS utiliza una arquitectura **cliente-servidor**. Cuando un alumno reserva una sesión, Django comprueba su acceso y el cupo disponible y registra la inscripción en PostgreSQL. Para los videos, PostgreSQL conserva la ficha y Cloudflare R2 almacena el archivo MP4.
 
-| Ubicación | Qué consultar |
-|---|---|
-| Esta carpeta | Documentos de producto, Scrum, diseño, finanzas y calidad. |
-| [Evidencias grupales de Fase 2](../../Evidencias%20Grupales/) | Informe y presentación de la fase. |
-| [Aplicación](../Evidencias%20de%20sistema/Aplicaci%C3%B3n/) | Capturas y registros de ejecución. |
-| [Base de datos](../Evidencias%20de%20sistema/Base%20de%20datos/) | Diagrama, diccionario y consultas de verificación de PostgreSQL. |
-| [Docker](../Evidencias%20de%20sistema/Docker/) | Configuración de la demostración local. |
-| [Pruebas](../Evidencias%20de%20sistema/Pruebas/) | Selección del código de pruebas, pipeline y resultados. |
+```mermaid
+flowchart TD
+    A["Navegador"] --> B["Aplicación Django"]
+    B --> C["PostgreSQL · reservas y paquetes"]
+    B --> D["Cloudflare R2 · videos"]
+    B --> E["Webpay · pagos de prueba"]
+```
 
-## Despliegue local con Docker
+[Documentación técnica](Documentacion_Tecnica_LBWUS.docx) · [Modelo entidad-relación](../Evidencias%20de%20sistema/Base%20de%20datos/Modelo_Entidad_Relacion_LBWUS.pdf)
 
-Desde la carpeta Docker de este repositorio, la guía indica cómo clonar el código en `codigo/`, crear el archivo `.env` y configurar `POSTGRES_PASSWORD` y `SECRET_KEY`. Con esos pasos completos, inicia la demostración y comprueba los servicios:
+---
+
+## 📁 Estructura del repositorio
+
+```text
+Grupo-5-Capstone-/
+  Fase 1/                         Definición del proyecto y carta Gantt
+  Fase 2/
+    Evidencias Grupales/          Informe y presentación de la fase
+    Evidencias Proyecto/
+      Evidencias de documentación/   Documentos e índice de esta página
+      Evidencias de sistema/
+        Aplicación/               Capturas y resultados de ejecución
+        Base de datos/            Modelo, diccionario y consultas SQL
+        Docker/                   Configuración de la demostración local
+        Pruebas/                  Código de pruebas y pipeline
+  Fase 3/                         Presentación final y evidencias de cierre
+```
+
+[Código de la aplicación](https://github.com/Haekz/Capstone) · [Evidencias de sistema](../Evidencias%20de%20sistema/) · [Entregables grupales de Fase 2](../../Evidencias%20Grupales/)
+
+---
+
+## 🚀 Despliegue local (Docker)
+
+> La demostración local combina la configuración Docker de este repositorio con el código de la aplicación. Requiere Git, Docker y Docker Compose.
+
+Desde la carpeta [Docker](../Evidencias%20de%20sistema/Docker/), prepara el código y las variables locales:
+
+```bash
+git clone https://github.com/Haekz/Capstone.git codigo
+cp .env.example .env
+```
+
+Completa `POSTGRES_PASSWORD` y `SECRET_KEY` en `.env`. Luego inicia los servicios y ejecuta las pruebas:
 
 ```bash
 docker compose up --build -d
 docker compose ps
+docker compose exec web python manage.py test --noinput
 ```
 
-La aplicación queda disponible en `http://localhost:8000` con Webpay en modo de prueba. [Guía de Docker](../Evidencias%20de%20sistema/Docker/README.md)
+La demostración se abre en `http://localhost:8000`. [Guía de Docker](../Evidencias%20de%20sistema/Docker/README.md)
 
-## Ramas, commits y trazabilidad
+---
 
-El Grupo 5 mantiene la documentación en este repositorio y el código en Haekz/Capstone. Para revisar un cambio técnico, se puede consultar su pull request y su commit en el repositorio de desarrollo. Para identificar qué versión se probó y con qué resultado, el registro de pytest conserva la revisión, el comando y la salida de la ejecución. [Pull requests de desarrollo](https://github.com/Haekz/Capstone/pulls?q=is%3Apr+is%3Amerged) · [Registro de pruebas del 5 de diciembre](../Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/pytest_backend_2026-12-05.txt)
+## 🌿 Estrategia de ramas y commits
 
-## Documentación del proyecto
+- **Rama principal:** `main` reúne las revisiones integradas del proyecto.
+- **Ramas de trabajo:** el historial del backend permite seguir cambios concretos. Por ejemplo, la rama `fix/habilitar-video` se integró mediante el pull request 132. [Ver pull request](https://github.com/Haekz/Capstone/pull/132)
+- **Commits y pruebas:** el registro de pytest del 5 de diciembre identifica el commit `e08a8e5`, el comando ejecutado y los resultados de esa revisión. [Ver registro](../Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/pytest_backend_2026-12-05.txt)
+- **Validación:** el pipeline de GitHub Actions configura PostgreSQL, comprueba las migraciones y ejecuta las pruebas de Django. [Ver pipeline](../Evidencias%20de%20sistema/Pruebas/pipeline/tests.yml)
+
+---
+
+## 📚 Documentación del proyecto
 
 | Tema | Qué permite revisar | Documentos |
 |---|---|---|
@@ -80,3 +147,9 @@ El Grupo 5 mantiene la documentación en este repositorio y el código en Haekz/
 | 3 | [Planning](Sprint_Planning_Sprint_3_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_3_LBWUS.docx) | [Review](Sprint_Review_Sprint_3_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_3_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_3_LBWUS.docx) |
 | 4 | [Planning](Sprint_Planning_Sprint_4_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_4_LBWUS.docx) | [Review](Sprint_Review_Sprint_4_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_4_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_4_LBWUS.docx) |
 | 5 | [Planning](Sprint_Planning_Sprint_5_LBWUS.docx) | [Daily Scrum](Daily_Scrum_Sprint_5_LBWUS.docx) | [Review](Sprint_Review_Sprint_5_LBWUS.docx) | [Retrospectiva](Retrospectiva_Sprint_5_LBWUS.docx) | [Informe de pruebas](Pruebas_Sprint_5_LBWUS.docx) |
+
+---
+
+## 📄 Licencia
+
+Proyecto académico desarrollado por el Grupo 5 con fines educativos en el marco de Capstone de Ingeniería en Informática, Duoc UC, sede Plaza Norte (2026).
