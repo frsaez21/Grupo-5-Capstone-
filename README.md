@@ -118,6 +118,8 @@ Dirigida a estudiantes y apoderados que buscan apoyo académico y a profesores q
 
 Encontrar un profesor por materia es solo el primer paso. Cuando el perfil está en un sitio, el horario se acuerda por mensajes y el pago se coordina por separado, a la familia le cuesta saber con quién estudiará el alumno y qué clase quedó reservada. LBWUS reúne esas decisiones en un mismo recorrido.
 
+**Qué distingue la propuesta.** Antes de reservar, la familia puede revisar los antecedentes del profesor, las reseñas de quienes ya tomaron clases y los horarios disponibles. Después de reservar, la inscripción conecta al estudiante con su sesión y su paquete. Así, una misma tutoría tiene continuidad desde la elección del profesor hasta el acceso a los materiales de apoyo y la reseña posterior.
+
 | Para quién | Qué aporta LBWUS |
 |---|---|
 | **Estudiantes** | Pueden comparar profesores por especialidad, disponibilidad y reseñas de alumnos que han tomado clases. Una vez que reservan, tienen acceso a la sesión y a los videos de apoyo que les comparte el profesor. |
@@ -164,17 +166,22 @@ El equipo utilizó **Scrum** y gestionó en **Jira** el trabajo de cinco sprints
 
 ## 🏗️ Arquitectura de la solución
 
-LBWUS utiliza una arquitectura **cliente-servidor**. Cuando un alumno reserva una sesión, Django comprueba su acceso y el cupo disponible y registra la inscripción en PostgreSQL. Para los videos, PostgreSQL conserva la ficha y Cloudflare R2 almacena el archivo MP4.
+LBWUS utiliza una arquitectura **cliente-servidor** con el patrón **Modelo–Vista–Template (MVT)** de Django. Las plantillas presentan la interfaz de cada rol. Las vistas y los servicios comprueban los permisos y aplican las reglas de negocio. Los modelos de Django permiten consultar y actualizar los datos en PostgreSQL.
+
+**Del pago a la clase.** Webpay procesa el pago del paquete en ambiente de prueba. LBWUS valida la confirmación y el monto antes de activar el paquete. Al reservar, la inscripción vincula al alumno con una sesión y con el paquete utilizado. Así se puede seguir qué se compró y en qué clase se usó.
 
 ```mermaid
 flowchart TD
     A["Navegador"] --> B["Aplicación Django"]
     B --> C["PostgreSQL · reservas y paquetes"]
-    B --> D["Cloudflare R2 · videos"]
+    B -->|"Guarda el MP4"| D["Cloudflare R2 · videos"]
+    A -->|"Reproduce con enlace firmado"| D
     B --> E["Webpay · pagos de prueba"]
 ```
 
 [Documentación técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Documentacion_Tecnica_LBWUS.docx) · [Modelo entidad-relación](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Modelo_Entidad_Relacion_LBWUS.pdf)
+
+**Cómo se entrega un video.** PostgreSQL guarda la ficha del video y el registro de su entrega. El MP4 permanece en un espacio privado de Cloudflare R2. Cuando un estudiante solicita reproducirlo, Django comprueba su permiso y genera un enlace temporal firmado. Con ese enlace, el navegador reproduce el video directamente desde R2.
 
 **Cómo se protege el último cupo.** Si dos alumnos intentan reservar la misma sesión al mismo tiempo, Django coordina la actualización dentro de una transacción de PostgreSQL. La inscripción y el descuento del cupo se procesan juntos. El equipo documentó pruebas para inscripciones simultáneas, duplicados y cancelaciones. [Pruebas de concurrencia en las inscripciones](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Pruebas/codigo/test_concurrencia_inscripcion.py)
 
