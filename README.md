@@ -30,7 +30,7 @@ LBWUS conecta a estudiantes y apoderados con profesores. En una misma plataforma
 | Docker | [Archivos de despliegue e instrucciones](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Docker/) |
 | Pruebas | [Carpeta Pruebas (código y pipeline)](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Pruebas/) · [Plan de pruebas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Pruebas_LBWUS.docx) · [Resultados de aplicación](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/) · [Ejecución de pytest del 5 de diciembre](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/pruebas/pytest_backend_2026-12-05.txt) |
 | Manual técnico | [Manual técnico de LBWUS](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manual_Tecnico_LBWUS.docx) |
-| Innovación | [Problema, propuesta y valor para los usuarios](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Product_Vision_LBWUS.docx) |
+| Innovación | [Innovación y propuesta de valor](#innovación-y-propuesta-de-valor) · [Visión del producto](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Product_Vision_LBWUS.docx) |
 | Evaluación económica (VAN, TIR y recuperación) | [Flujo de caja](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Flujo_de_Caja_LBWUS.xlsx) · [Análisis de mercado](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Analisis_de_Mercado_LBWUS.docx) |
 
 ---
@@ -114,6 +114,16 @@ LBWUS acompaña al estudiante desde la elección del profesor hasta el seguimien
 
 Dirigida a estudiantes y apoderados que buscan apoyo académico y a profesores que necesitan administrar sus clases.
 
+### Innovación y propuesta de valor
+
+Encontrar un profesor por materia es solo el primer paso. Cuando el perfil está en un sitio, el horario se acuerda por mensajes y el pago se coordina por separado, a la familia le cuesta saber con quién estudiará el alumno y qué clase quedó reservada. LBWUS reúne esas decisiones en un mismo recorrido.
+
+| Para quién | Qué aporta LBWUS |
+|---|---|
+| **Estudiantes** | Pueden comparar profesores por especialidad, disponibilidad y reseñas de alumnos que han tomado clases. Una vez que reservan, tienen acceso a la sesión y a los videos de apoyo que les comparte el profesor. |
+| **Apoderados** | El vínculo con la cuenta del estudiante les permite gestionar sus tutorías y recibir avisos sobre las reservas. |
+| **Profesores y profesionales** | Pueden presentar sus especialidades y antecedentes para la habilitación docente, ofrecer horarios y construir una reputación con reseñas vinculadas a las tutorías. |
+
 ---
 
 ## 👥 Integrantes y roles
@@ -123,6 +133,8 @@ Dirigida a estudiantes y apoderados que buscan apoyo académico y a profesores q
 | Francheska Cisterna Porras | Scrum Master | Facilita los eventos de Scrum, da seguimiento a los impedimentos y coordina el registro de evidencias. |
 | Benjamín Nicovani Moya | Product Owner | Prioriza el Product Backlog y aclara los requisitos y criterios de aceptación. |
 | Franco Sáez Martínez | Developer | Implementa funcionalidades, integra servicios y comprueba el comportamiento de la aplicación. |
+
+**Trabajo colaborativo.** Los tres integrantes participaron en el análisis, el desarrollo, las pruebas y la documentación según las prioridades de cada sprint. La matriz RACI detalla quién asumió cada responsabilidad. [Matriz RACI del equipo](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Matriz_RACI_LBWUS.xlsx)
 
 ---
 
@@ -163,6 +175,8 @@ flowchart TD
 ```
 
 [Documentación técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Documentacion_Tecnica_LBWUS.docx) · [Modelo entidad-relación](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Base%20de%20datos/Modelo_Entidad_Relacion_LBWUS.pdf)
+
+**Cómo se protege el último cupo.** Si dos alumnos intentan reservar la misma sesión al mismo tiempo, Django coordina la actualización dentro de una transacción de PostgreSQL. La inscripción y el descuento del cupo se procesan juntos. El equipo documentó pruebas para inscripciones simultáneas, duplicados y cancelaciones. [Pruebas de concurrencia en las inscripciones](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Pruebas/codigo/test_concurrencia_inscripcion.py)
 
 ---
 
